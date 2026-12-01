@@ -115,10 +115,21 @@ canvas.resize-nesw{cursor:nesw-resize}
 .secnav button{flex:1;background:transparent;color:var(--muted);border:0;padding:11px 8px;min-height:44px;font-size:14px}
 .secnav button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 .secnav small{font-weight:600;opacity:.8;margin-left:4px}
+.secnav button{padding:11px 4px;font-size:13px}
+textarea{width:100%;min-width:0;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#ann-desc{line-height:1.5;min-height:260px}
+input[type=date]{width:100%;min-width:0;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit}
+input[type=date]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.time3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.sub-h{font:600 13px/1.2 var(--font-head);color:var(--fg);margin:2px 0 -2px}
 .next{justify-content:flex-end}
 #panel[data-sec]:not([data-sec="setup"]) #g-global,
 #panel[data-sec="setup"] #g-meta,#panel[data-sec="setup"] #g-placers,
-#panel[data-sec="meta"] #g-placers,#panel[data-sec="placers"] #g-meta{display:none}
+#panel[data-sec="meta"] #g-placers,#panel[data-sec="placers"] #g-meta,
+#panel:not([data-sec="announce"]) #g-announce,
+#panel[data-sec="announce"] #g-meta,#panel[data-sec="announce"] #g-placers,
+#panel[data-sec="announce"] #secnav{display:none}
 @media (max-width:880px){
   .secnav{position:static}
   main{grid-template-columns:minmax(0,1fr)}
@@ -221,7 +232,52 @@ button.ico{border-radius:10px}
         <div class="sec-h"><h2>Placers</h2></div>
         <div id="placers" style="display:grid;gap:10px"></div>
         <div class="actions"><button type="button" data-act="pl-add">Add placer</button></div>
-        <div class="actions next"><button type="button" class="ghost" data-act="sec" data-id="meta">Back</button></div>
+        <div class="actions next"><button type="button" class="ghost" data-act="sec" data-id="meta">Back</button><button type="button" data-act="sec" data-id="announce">Next: Announcement</button></div>
+      </section>
+
+      <section class="group" id="g-announce" data-pid="announce">
+        <div class="sec-h"><h2>Announcement post</h2></div>
+        <p class="muted">Type in the armory details. The image and the description are made for you. Logos and the default background come from step 1.</p>
+
+        <div class="sub-h">Armory details</div>
+        <div class="row2">
+          <label><span class="l">Event name</span><input type="text" id="ann-title" data-o="ann" data-k="title"></label>
+          <label><span class="l">Format</span><input type="text" list="ann-formats" data-o="ann" data-k="format" placeholder="Classic Constructed">
+            <datalist id="ann-formats"><option value="Classic Constructed"><option value="Blitz"><option value="Draft"><option value="Sealed"><option value="Ultimate Pit Fight"><option value="Commoner"><option value="Living Legend"><option value="Casual Play"></datalist>
+          </label>
+        </div>
+        <div class="row2">
+          <label><span class="l">Date</span><input type="date" id="ann-date" data-o="ann" data-k="date"></label>
+          <label><span class="l">Slots (optional)</span><input type="text" data-o="ann" data-k="slots" placeholder="32 players"></label>
+        </div>
+        <div class="row2">
+          <div style="display:grid;gap:4px;min-width:0"><div class="lbl">Start time</div><div class="time3"><select id="ann-th" aria-label="Hour"></select><select id="ann-tm" aria-label="Minutes"></select><select id="ann-tp" aria-label="AM or PM"></select></div></div>
+          <label><span class="l">Entry fee (₱, numbers only)</span><input type="text" inputmode="decimal" data-o="ann" data-k="fee" placeholder="200"></label>
+        </div>
+        <label><span class="l">Venue</span><input type="text" data-o="ann" data-k="venue" placeholder="Armory Minna"></label>
+        <label><span class="l">Prizes <span class="muted">(one per line)</span></span><textarea rows="3" data-o="ann" data-k="prizes" placeholder="1st: Booster box&#10;2nd: 6 packs"></textarea></label>
+        <label><span class="l">Extra notes <span class="muted">(description only, not on the image)</span></span><textarea rows="2" data-o="ann" data-k="notes" placeholder="Bring your own deck and sleeves."></textarea></label>
+        <p class="muted">Venue, start time, entry fee and hashtags are remembered in this browser for the next announcement.</p>
+
+        <div class="sub-h">Image</div>
+        <div class="lbl">Background</div>
+        <label class="file"><input type="file" accept="image/*" data-o="ann" data-k="bg"><span class="btn ghost">Choose image</span><span class="fname" id="annBgName">Uses the step 1 background</span></label>
+        <label class="rng"><span>Darken</span><input type="range" min="0" max="0.8" step="0.01" data-o="ann" data-k="dim"><output>0.35</output></label>
+        <label><span class="l">Featured hero art (optional)</span><select id="ann-hero" data-o="ann" data-k="hero"></select></label>
+        <label class="rng"><span>Hero size</span><input type="range" min="0.3" max="1.6" step="0.01" data-o="ann" data-k="hs"><output>0.8</output></label>
+        <label class="rng"><span>Left / right</span><input type="range" min="0.2" max="1.2" step="0.01" data-o="ann" data-k="hx"><output>0.76</output></label>
+        <label class="rng"><span>Up / down</span><input type="range" min="0.2" max="1.2" step="0.01" data-o="ann" data-k="hy"><output>0.58</output></label>
+        <label class="chk"><input type="checkbox" data-o="ann" data-k="hflip"><span>Flip hero horizontally</span></label>
+        <p class="muted">With hero art the details sit on the left. Without it the details panel spans the full width.</p>
+        <div class="actions"><button type="button" data-act="ann-dl">Download announcement image</button></div>
+
+        <div class="sub-h">Description</div>
+        <label class="chk"><input type="checkbox" data-o="ann" data-k="emoji"><span>Use emojis</span></label>
+        <label><span class="l">Hashtags</span><input type="text" data-o="ann" data-k="tags"></label>
+        <textarea id="ann-desc" data-o="ann" data-k="desc" aria-label="Announcement description" rows="14"></textarea>
+        <p class="muted warn" id="ann-note" hidden>You edited the text, so it no longer follows the details above. Press "Reset to auto text" to rebuild it.</p>
+        <div class="actions"><button type="button" data-act="ann-copy">Copy description</button><button type="button" class="ghost" data-act="ann-reset">Reset to auto text</button></div>
+        <div class="actions next"><button type="button" class="ghost" data-act="sec" data-id="placers">Back</button></div>
       </section>
 
     </div>
@@ -270,6 +326,20 @@ function loadImage(file) {
 
 /* ---------- state ---------- */
 const mkRow = (key = '', count = 1) => ({ id: uid(), key, count });
+const ANN_SAVE = ['format', 'startTime', 'venue', 'fee', 'slots', 'tags', 'emoji', 'dim'];
+const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fmtIso = v => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: '2-digit' }) : '';
+};
+const feeNum = v => String(v || '').replace(/[^0-9.,]/g, '');
+const mkAnn = () => ({
+  title: '', format: '', date: todayIso(), slots: '', startTime: '', venue: '', fee: '', prizes: '', notes: '',
+  tags: '#FleshandBlood #FaB', emoji: true,
+  bg: null, bgName: '', dim: 0.35,
+  hero: '', hs: 0.8, hx: 0.76, hy: 0.58, hflip: false,
+  desc: '', descEdited: false
+});
 const mkLayer = (x, y, s, z) => ({ img: null, imgName: '', x, y, s, z, flip: false, fitted: false });
 const mkPlacer = (title, name, heroKey = '') => ({
   id: uid(), title, name, heroKey, ty: 0,
@@ -297,6 +367,7 @@ const state = {
   bg: null, bgName: '', logoH: 0.095, logos: [],
   rows: [],
   placers: [],
+  ann: mkAnn(),
   view: 'meta', sec: 'setup', sel: 'player', metaSel: ''
 };
 state.rows = state.lib.map(e => mkRow(e.key));
@@ -315,6 +386,7 @@ const metaLayout = [];  /* banner rectangles of the metagame rows, filled each t
 function resolve(addr) {
   const p = String(addr).split(':');
   if (p[0] === 'g') return state;
+  if (p[0] === 'ann') return state.ann;
   if (p[0] === 'row') return state.rows.find(r => r.id === p[1]);
   if (p[0] === 'adj') return adjFor(p[1]);
   if (p[0] === 'logo') return state.logos.find(l => l.id === p[1]);
@@ -329,6 +401,7 @@ const sortRows = rows => rows.sort((a, b) =>
   || String(rowEntry(a).name || '').localeCompare(String(rowEntry(b).name || ''), undefined, { sensitivity: 'base' })
   || String(rowEntry(a).sub || '').localeCompare(String(rowEntry(b).sub || ''), undefined, { sensitivity: 'base' }));
 const curPlacer = () => state.placers.find(p => p.id === state.view);
+const secOf = v => v === 'meta' ? 'meta' : v === 'announce' ? 'announce' : 'placers';
 
 /* ---------- drawing ---------- */
 function cover(ctx, img, x, y, w, h, zoom = 1, ox = 0, oy = 0) {
@@ -339,10 +412,10 @@ function cover(ctx, img, x, y, w, h, zoom = 1, ox = 0, oy = 0) {
   ctx.drawImage(img, dx, dy, dw, dh);
 }
 
-function drawBg(ctx) {
-  if (state.bg) {
-    cover(ctx, state.bg, 0, 0, 1000, 1000);
-    if (state.dim > 0) { ctx.fillStyle = `rgba(0,0,0,${state.dim})`; ctx.fillRect(0, 0, 1000, 1000); }
+function drawBg(ctx, img = state.bg, dim = state.dim) {
+  if (img) {
+    cover(ctx, img, 0, 0, 1000, 1000);
+    if (dim > 0) { ctx.fillStyle = `rgba(0,0,0,${dim})`; ctx.fillRect(0, 0, 1000, 1000); }
     return;
   }
   ctx.fillStyle = '#150d24'; ctx.fillRect(0, 0, 1000, 1000);
@@ -592,6 +665,157 @@ function drawMeta(ctx, ui) {
   }
 }
 
+
+/* announcement */
+const annTitle = () => (state.ann.title || state.event || '').trim();
+const annDate = () => (fmtIso(state.ann.date) || state.date || '').trim();
+const annLines = s => String(s || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+function rrect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function drawAnn(ctx, ui) {
+  const A = state.ann;
+  drawBg(ctx, A.bg || state.bg, A.dim);
+  const sh = ctx.createLinearGradient(0, 0, 0, 1000);
+  sh.addColorStop(0, 'rgba(0,0,0,.15)'); sh.addColorStop(1, 'rgba(0,0,0,.55)');
+  ctx.fillStyle = sh; ctx.fillRect(0, 0, 1000, 1000);
+
+  /* optional hero art, behind everything else */
+  const he = libGet(A.hero), art = he && he.heroImg ? he.heroImg : null;
+  if (art) {
+    const hh = A.hs * 1000, hw = hh * art.width / art.height;
+    ctx.save();
+    ctx.translate(A.hx * 1000, A.hy * 1000);
+    if (A.hflip) ctx.scale(-1, 1);
+    ctx.drawImage(art, -hw / 2, -hh / 2, hw, hh);
+    ctx.restore();
+  }
+
+  /* header: same white strip and logos as the metagame image */
+  const lh = state.logoH * 1000;
+  const H = Math.max(140, Math.max(lh, FAB_H) + 36);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1000, H);
+  ctx.fillStyle = '#d9d1e6'; ctx.fillRect(0, H, 1000, 3);
+  const { L, R } = logoBoxes(lh, true);
+  drawLogoSet(ctx, L, R, H / 2);
+  const side = Math.max(setW(L), setW(R));
+  const avail = Math.max(260, 1000 - 2 * (side + MARGIN) - 30);
+  const fn = s => sans(900, s);
+  const hsz = Math.min(fitText(ctx, 'UPCOMING', fn, avail, 66, 26), fitText(ctx, 'EVENT', fn, avail, 66, 26));
+  ctx.font = fn(hsz); ctx.fillStyle = '#e8447f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('UPCOMING', 500, H / 2 - hsz * 0.48);
+  ctx.fillText('EVENT', 500, H / 2 + hsz * 0.48);
+
+  /* title and format chip */
+  let y = drawTitle(ctx, annTitle(), { top: H + 26, max1: 110, max2: 88 });
+  const fmtText = (A.format || '').toUpperCase().trim();
+  if (fmtText) {
+    const sz = fitText(ctx, fmtText, s => sans(800, s), 800, 34, 18);
+    ctx.font = sans(800, sz);
+    const w = ctx.measureText(fmtText).width + 56, h = sz * 1.9;
+    y += 14;
+    rrect(ctx, 500 - w / 2, y, w, h, h / 2);
+    ctx.fillStyle = '#e8447f'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(fmtText, 500, y + h / 2 + sz * 0.03);
+    y += h;
+  }
+
+  /* details panel */
+  const rows = [];
+  const add = (label, vals) => {
+    vals = vals.map(v => String(v || '').trim().toUpperCase()).filter(Boolean);
+    if (vals.length) rows.push([label, vals]);
+  };
+  add('DATE', [annDate()]);
+  add('START TIME', [A.startTime]);
+  add('VENUE', [A.venue]);
+  add('ENTRY FEE', [feeNum(A.fee) ? '₱' + feeNum(A.fee) : '']);
+  add('PRIZES', annLines(A.prizes));
+  add('SLOTS', [A.slots]);
+  const top = y + 24, bottom = 930, availH = bottom - top;
+  const withArt = !!art;
+  const PX = withArt ? 36 : 40, PW = withArt ? 540 : 920, pad = 26, labW = 250;
+  let best = null;
+  for (let sz = 40; rows.length && sz >= 16; sz -= 2) {
+    const lab = Math.round(sz * 0.52), lineH = sz * 1.2, gapR = sz * 0.55;
+    const vw = withArt ? PW - pad * 2 : PW - pad * 2 - labW;
+    ctx.font = sans(900, sz);
+    const out = rows.map(([label, vals]) => {
+      const lines = [];
+      vals.forEach(v => wrapLines(ctx, v, vw).forEach(l => lines.push(l)));
+      const ls = lines.slice(0, 9);
+      return { label, lines: ls, h: withArt ? lab + 8 + ls.length * lineH : Math.max(ls.length * lineH, lab) };
+    });
+    const total = out.reduce((t, r) => t + r.h, 0) + gapR * (out.length - 1);
+    const tooWide = out.some(r => r.lines.some(l => ctx.measureText(l).width > vw));
+    best = { sz, lab, lineH, gapR, out, total };
+    if (total + pad * 2 <= availH && !tooWide) break;
+  }
+  if (best) {
+    const ph = Math.min(availH, best.total + pad * 2), py = top + (availH - ph) / 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+    rrect(ctx, PX, py, PW, ph, 24); ctx.fillStyle = 'rgba(14,9,26,.82)'; ctx.fill();
+    ctx.restore();
+    rrect(ctx, PX, py, PW, ph, 24); ctx.strokeStyle = 'rgba(243,217,138,.75)'; ctx.lineWidth = 3; ctx.stroke();
+    let ry = py + (ph - best.total) / 2;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    best.out.forEach((r, i) => {
+      const lx = PX + pad, vx = withArt ? lx : lx + labW;
+      ctx.fillStyle = '#f3d98a'; ctx.font = sans(800, best.lab);
+      ctx.fillText(r.label, lx, ry + (withArt ? best.lab / 2 : best.lineH / 2));
+      ctx.fillStyle = '#ffffff'; ctx.font = sans(900, best.sz);
+      const vy = ry + (withArt ? best.lab + 8 : 0);
+      r.lines.forEach((l, j) => ctx.fillText(l, vx, vy + j * best.lineH + best.lineH / 2));
+      ry += r.h;
+      if (i < best.out.length - 1) {
+        ctx.fillStyle = 'rgba(255,255,255,.14)';
+        ctx.fillRect(PX + pad, ry + best.gapR / 2 - 1, PW - pad * 2, 2);
+        ry += best.gapR;
+      }
+    });
+  } else if (ui && ui.preview) {
+    ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.font = sans(800, 30);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Add the armory details', 500, (top + bottom) / 2);
+  }
+}
+
+/* description text for the post */
+const nice = s => s && s === s.toUpperCase() && /[A-Z]/.test(s) ? s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()) : s;
+function buildDesc() {
+  const A = state.ann, em = A.emoji, ic = e => em ? e + ' ' : '';
+  const title = annTitle() || 'Armory', date = annDate(), fmtName = (A.format || '').trim();
+  const out = [];
+  out.push(`${ic('⚔️')}${title.toUpperCase()}${fmtName ? ' | ' + fmtName : ''}${em ? ' ⚔️' : ''}`);
+  out.push('');
+  out.push(`Calling all heroes! ${nice(title)} is coming${date ? ' on ' + nice(date) : ''}. Bring your deck, bring your friends, and come play with us.`);
+  out.push('');
+  const line = (e, label, v) => { v = String(v || '').trim(); if (v) out.push(`${ic(e)}${label}: ${v}`); };
+  line('📅', 'Date', nice(date));
+  line('▶️', 'Start', A.startTime);
+  line('📍', 'Venue', A.venue);
+  line('💰', 'Entry', feeNum(A.fee) ? '₱' + feeNum(A.fee) : '');
+  const pr = annLines(A.prizes);
+  if (pr.length === 1) line('🏆', 'Prizes', pr[0]);
+  else if (pr.length) { out.push(`${ic('🏆')}Prizes:`); pr.forEach(p => out.push('• ' + p)); }
+  line('👥', 'Slots', A.slots);
+  const notes = annLines(A.notes);
+  if (notes.length) { out.push(''); notes.forEach(n => out.push(n)); }
+  out.push('');
+  out.push('See you there, heroes!');
+  const tags = (A.tags || '').trim();
+  if (tags) { out.push(''); out.push(tags); }
+  return out.join('\n');
+}
+
 /* placers */
 function layerRect(ly, key) {
   const w = ly.s * 1000;
@@ -627,16 +851,17 @@ function drawLayer(ctx, ly, key, ui) {
   ctx.restore();
 }
 
-function drawTitle(ctx, raw) {
+function drawTitle(ctx, raw, o = {}) {
   const text = (raw || '').toUpperCase().trim();
-  if (!text) return;
+  if (!text) return o.top || 0;
   const font = s => `400 ${s}px ${FONT_HEAD}`;
-  let lines = [text], size = fitText(ctx, text, font, 900, 130, 40);
+  let lines = [text], size = fitText(ctx, text, font, 900, o.max1 || 130, 40);
   if (size < 92 && text.includes(' ')) {
     lines = splitMid(text);
-    size = Math.min(...lines.map(l => fitText(ctx, l, font, 900, 118, 40)));
+    size = Math.min(...lines.map(l => fitText(ctx, l, font, 900, o.max2 || 118, 40)));
   }
-  const cy = lines.length === 1 ? 195 : 225;
+  const cy = o.top != null ? o.top + lines.length * size * 1.04 / 2 : (lines.length === 1 ? 195 : 225);
+  const bottom = cy + lines.length * size * 1.04 / 2 + size * 0.07;
   ctx.font = font(size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   lines.forEach((line, i) => {
     const y = cy + (i - (lines.length - 1) / 2) * size * 1.04;
@@ -648,6 +873,7 @@ function drawTitle(ctx, raw) {
     g.addColorStop(0, '#ffe36b'); g.addColorStop(1, '#ffb700');
     ctx.fillStyle = g; ctx.fillText(line, 500, y);
   });
+  return bottom;
 }
 
 const handleSize = () => Math.max(18, 16 * 1000 / Math.max(240, cv.getBoundingClientRect().width));
@@ -718,6 +944,7 @@ function render(ctx, view, ui) {
   ctx.save();
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   if (view === 'meta') drawMeta(ctx, ui);
+  else if (view === 'announce') drawAnn(ctx, ui);
   else { const pl = state.placers.find(p => p.id === view); if (pl) drawPlacer(ctx, pl, ui); }
   ctx.restore();
 }
@@ -873,13 +1100,14 @@ function applySec() {
 }
 function renderTabs() {
   applySec();
+  const tab = (id, label) => `<button type="button" class="tab ${state.view === id ? 'on' : ''}" data-act="view" data-id="${id}" role="tab">${label}</button>`;
   $('#tabs').innerHTML =
-    `<button type="button" class="tab ${state.view === 'meta' ? 'on' : ''}" data-act="view" data-id="meta" role="tab">Metagame</button>` +
-    state.placers.map(pl => `<button type="button" class="tab ${state.view === pl.id ? 'on' : ''}" data-act="view" data-id="${pl.id}" role="tab">${esc(tabLabel(pl))}</button>`).join('');
+    tab('announce', 'Pre Event') + tab('meta', 'Post Event') +
+    (state.view === 'announce' ? '' : state.placers.map(pl => tab(pl.id, esc(tabLabel(pl)))).join(''));
 }
 
 function renderAll() {
-  renderRows(); renderPlacers(); renderLogos(); renderTabs();
+  renderRows(); renderPlacers(); renderLogos(); renderTabs(); renderAnn();
   $('#bgName').textContent = state.bgName || 'Default purple';
   schedule();
 }
@@ -997,6 +1225,73 @@ async function addAssets(files) {
 
 const SAMPLE_CSV = 'type,name,subtitle,hero_image,bg\nadult,Aurora,Emissary of Lightning,aurora.png,aurora-bg.jpg\nadult,Arakni,Solitary Confinement,arakni-solitary.png,arakni-bg.jpg\nyoung,Oldhim,,oldhim-young.png,oldhim-bg.jpg\n';
 
+
+/* ---------- announcement panel ---------- */
+let annTimer = 0;
+function saveAnn() {
+  clearTimeout(annTimer);
+  annTimer = setTimeout(() => {
+    const o = {}; ANN_SAVE.forEach(k => { o[k] = state.ann[k]; });
+    try { localStorage.setItem('armory.ann', JSON.stringify(o)); } catch (_) {}
+  }, 300);
+}
+function annRefresh() {
+  const A = state.ann;
+  $('#ann-title').placeholder = state.event || 'Event name';
+  if (!A.descEdited) { A.desc = buildDesc(); $('#ann-desc').value = A.desc; }
+  $('#ann-note').hidden = !A.descEdited;
+}
+function renderAnn() {
+  const A = state.ann, sel = $('#ann-hero');
+  $('#annBgName').textContent = A.bgName || 'Uses the step 1 background';
+  if (A.hero && !libGet(A.hero)) A.hero = '';
+  sel.innerHTML = '<option value="">No hero art</option>' + [...state.lib].sort(byName).map(e =>
+    `<option value="${esc(e.key)}" ${e.key === A.hero ? 'selected' : ''}>${esc(heroLabel(e))}${e.type === 'young' ? ' (Young)' : ''}</option>`).join('');
+  sel.value = A.hero;
+  annRefresh();
+}
+function annChanged(k) {
+  const A = state.ann;
+  if (k === 'desc') { A.descEdited = true; $('#ann-note').hidden = false; return; }
+  if (ANN_SAVE.includes(k)) saveAnn();
+  annRefresh();
+}
+function onTime() {
+  const h = $('#ann-th').value;
+  state.ann.startTime = h ? `${h}:${$('#ann-tm').value} ${$('#ann-tp').value}` : '';
+  annChanged('startTime'); schedule();
+}
+function initAnn() {
+  const opt = (v, t) => `<option value="${v}">${t}</option>`;
+  $('#ann-th').innerHTML = opt('', '--') + Array.from({ length: 12 }, (_, i) => opt(i + 1, i + 1)).join('');
+  $('#ann-tm').innerHTML = Array.from({ length: 12 }, (_, i) => { const m = String(i * 5).padStart(2, '0'); return opt(m, m); }).join('');
+  $('#ann-tp').innerHTML = opt('AM', 'AM') + opt('PM', 'PM');
+  ['#ann-th', '#ann-tm', '#ann-tp'].forEach(id => $(id).addEventListener('input', onTime));
+  try {
+    const saved = JSON.parse(localStorage.getItem('armory.ann') || '{}') || {};
+    ANN_SAVE.forEach(k => { if (saved[k] !== undefined) state.ann[k] = saved[k]; });
+    state.ann.fee = feeNum(state.ann.fee);
+  } catch (_) {}
+  const tm = /^(\d{1,2}):(\d{2}) ?(AM|PM)$/i.exec(state.ann.startTime || '');
+  if (tm && +tm[1] >= 1 && +tm[1] <= 12 && +tm[2] % 5 === 0) { $('#ann-th').value = String(+tm[1]); $('#ann-tm').value = tm[2]; $('#ann-tp').value = tm[3].toUpperCase(); }
+  else state.ann.startTime = '';
+  document.querySelectorAll('#g-announce [data-o="ann"]').forEach(el => {
+    const k = el.dataset.k, v = state.ann[k];
+    if (el.type === 'file' || el.tagName === 'SELECT' || k === 'desc') return;
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+    const out = el.type === 'range' && el.closest('label') && el.closest('label').querySelector('output');
+    if (out) out.textContent = fmt(v);
+  });
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+  ta.remove(); return ok;
+}
+
 /* ---------- events ---------- */
 const panel = $('#panel');
 
@@ -1009,6 +1304,7 @@ panel.addEventListener('input', e => {
   else if (t.type === 'range' || t.type === 'number' || t.dataset.num) { v = parseFloat(t.value); if (Number.isNaN(v)) return; }
   else v = t.value;
   if (t.dataset.o.startsWith('row:') && t.dataset.k === 'key' && v && usedElsewhere(o.id).has(v)) { t.value = o.key; setStatus('That hero is already in the metagame.'); return; }
+  if (t.dataset.o === 'ann' && t.dataset.k === 'fee') { v = feeNum(v); if (t.value !== v) t.value = v; }
   o[t.dataset.k] = v;
   if (t.dataset.o.startsWith('adj:')) saveAdj();
   if (t.dataset.k === 'mode') {
@@ -1019,6 +1315,8 @@ panel.addEventListener('input', e => {
   if (t.dataset.k === 'heroKey') renderPlacers();
   const out = t.closest('label') && t.closest('label').querySelector('output');
   if (out) out.textContent = fmt(v);
+  if (t.dataset.o === 'ann') annChanged(t.dataset.k);
+  else if (t.dataset.o === 'g' && (t.dataset.k === 'event' || t.dataset.k === 'date')) annRefresh();
   if (t.dataset.k === 'title' || t.dataset.k === 'name') {
     if (t.dataset.o.startsWith('pl:')) {
       renderTabs();
@@ -1093,7 +1391,7 @@ panel.addEventListener('change', e => {
 
 panel.addEventListener('focusin', e => {
   const host = e.target.closest('[data-pid]');
-  if (host && host.dataset.pid !== state.view) { state.view = host.dataset.pid; if (state.sec !== 'setup') state.sec = state.view === 'meta' ? 'meta' : 'placers'; renderTabs(); }
+  if (host && host.dataset.pid !== state.view) { state.view = host.dataset.pid; if (state.sec !== 'setup') state.sec = secOf(state.view); renderTabs(); }
   const ly = e.target.closest('[data-layer]');
   if (ly) state.sel = ly.dataset.layer;
   const rc = e.target.closest('[data-rid]');
@@ -1168,12 +1466,25 @@ document.addEventListener('click', e => {
     case 'sec':
       state.sec = id;
       if (id === 'meta') state.view = 'meta';
+      else if (id === 'announce') state.view = 'announce';
       else if (id === 'placers' && state.placers.length && !curPlacer()) { state.view = state.placers[0].id; openIds.clear(); openIds.add(state.view); renderPlacers(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       break;
+    case 'ann-dl': download('announce'); return;
+    case 'ann-copy': {
+      const ta = $('#ann-desc');
+      copyText(state.ann.desc).then(ok => {
+        if (!ok) ta.select();
+        b.textContent = ok ? 'Copied!' : 'Press Ctrl+C to copy';
+        setStatus(ok ? 'Description copied' : 'Could not copy automatically. The text is selected.');
+        setTimeout(() => { b.textContent = 'Copy description'; }, 2000);
+      });
+      return;
+    }
+    case 'ann-reset': state.ann.descEdited = false; break;
     case 'view':
-      state.view = id; state.sec = id === 'meta' ? 'meta' : 'placers';
-      if (id !== 'meta') {
+      state.view = id; state.sec = secOf(id);
+      if (id !== 'meta' && id !== 'announce') {
         openIds.clear(); openIds.add(id); renderPlacers();
         const el = document.querySelector(`[data-did="${id}"]`);
         if (el && window.matchMedia('(min-width:881px)').matches) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -1398,6 +1709,7 @@ async function exportView(view) {
 function fileNameFor(view) {
   const base = slug(`${state.event} ${state.date}`);
   if (view === 'meta') return `${base}-metagame.png`;
+  if (view === 'announce') return `${slug(`${annTitle()} ${annDate()}`)}-announcement.png`;
   const pl = state.placers.find(p => p.id === view);
   return `${base}-${slug(pl ? pl.title || pl.name : 'placer')}.png`;
 }
@@ -1418,6 +1730,7 @@ $('#dlAll').addEventListener('click', async () => {
 });
 
 /* ---------- init ---------- */
+initAnn();
 $('#g-size').value = String(state.size);
 $('#g-mode').value = state.mode;
 $('#g-date').value = state.date;
